@@ -13,7 +13,9 @@ import {
   Products, 
   About, 
   Contact,
-  Gallery
+  Gallery,
+  SportsTherapist,
+  ReviewCarousel
 } from './components.jsx';
 
 const CONFIG = {
@@ -25,7 +27,8 @@ function Main() {
   return (
             <Body>
     <>
-
+      <SportsTherapist />
+      <ReviewCarousel />
       <div className="wrapper">
 
            {/* <section id="product-tagline">
@@ -48,7 +51,7 @@ function Main() {
 }
 
 const App = () => (
-  <BrowserRouter basename={import.meta.env.PROD ? '/customrings' : ''}>
+  <BrowserRouter >
     <HeaderMedia />
     <Header />
     <Routes>

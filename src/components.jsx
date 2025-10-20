@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FaPencilRuler, FaCheckCircle, FaIndustry, FaShippingFast, FaTimes, FaChevronLeft, FaChevronRight, FaFacebookF, FaInstagram } from 'react-icons/fa';
+import { FaPencilRuler, FaCheckCircle, FaIndustry, FaShippingFast, FaTimes, FaChevronLeft, FaChevronRight, FaFacebookF, FaInstagram, FaStar } from 'react-icons/fa';
 import { useState } from 'react';
 import headerImage from './assets/rs=w_1023,m.webp';
-import logoImage from './assets/logo/1000032349.png';
+import logoImage from './assets/logo/thumbnail_Root&Rise.png';
+import lozImage from './assets/loz.png';
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -15,14 +16,14 @@ export function Header() {
         </Link>
         <div className="header-right">
           <div className="header-social">
-            <a href="https://facebook.com/customboxingrings" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="social-link">
+            {/* <a href="https://facebook.com/customboxingrings" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="social-link">
               <FaFacebookF size={20} />
-            </a>
-            <a href="https://instagram.com/customboxingrings" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="social-link">
-              <FaInstagram size={20} />
+            </a> */}
+            <a href="https://www.instagram.com/rootrise.move/#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="social-link">
+              <FaInstagram size={32} />
             </a>
           </div>
-          <a className="header-phone" href="tel:07931239316">07931239316</a>
+          <a className="header-phone" href="tel:07714459384">077144 59384</a>
         </div>
       </div>
       <button
@@ -63,26 +64,26 @@ export function Footer() {
       <section className="main-contact-section">
         <div className="main-contact-links">
           <div className="main-contact-link-col">
-            <a href="tel:07931239316" style={{ textDecoration: 'none' }}>Phone: 07931239316</a>
+            <a href="tel:07714459384" style={{ textDecoration: 'none' }}>Phone: 077144 59384</a>
           </div>
           <div className="main-contact-link-col">
-            <a href="mailto:info@customboxingrings.com" style={{ textDecoration: 'none' }}>Email: info@customboxingrings.com</a>
+            <a href="mailto:info@rootrisemove.co.uk" style={{ textDecoration: 'none' }}>Email: info@rootrisemove.co.uk</a>
           </div>
           <div className="main-contact-link-col">
-            <a href="tel:07931239316" style={{ textDecoration: 'none' }}>Enquire</a>
+            <a href="tel:07714459384" style={{ textDecoration: 'none' }}>Enquire</a>
           </div>
           <div className="main-contact-link-col main-contact-social">
             <a href="https://facebook.com/customboxingrings" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="social-link">
               <FaFacebookF size={24} />
             </a>
-            <a href="https://instagram.com/customboxingrings" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="social-link">
+            <a href="https://www.instagram.com/rootrise.move/#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="social-link">
               <FaInstagram size={24} />
             </a>
           </div>
         </div>
-        <a href="tel:07931239316" className="contact-btn" type="button">Contact</a>
+        <a href="tel:07714459384" className="contact-btn" type="button">Contact</a>
       </section>
-      <p>&copy; 2025 Custom Boxing Rings. All rights reserved. Website by <a href="https://yourwebsite.com">MJCIII</a></p>
+      <p>&copy; 2025 Root Rise Move. All rights reserved. Website by <a href="https://yourwebsite.com">MJCIII</a></p>
     </footer>
   );
 }
@@ -453,6 +454,158 @@ export function Gallery() {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+export function SportsTherapist() {
+  return (
+    <div className="about-highlight about-highlight-flex sports-therapist">
+      <div className="about-highlight-img">
+        <img src={lozImage} alt="Loz - Sports Massage Therapist" />
+      </div>
+      <div className="about-highlight-text">
+        <h3>Meet Your Sports Masseuse</h3>
+        <p>
+          Meet Loz, our experienced sports massage therapist who brings professional recovery and injury prevention services directly to your training facility. With years of experience working with combat sports athletes, Loz understands the unique demands placed on fighters' bodies.
+        </p>
+        <p>
+          From deep tissue massage to injury rehabilitation, Loz provides comprehensive sports therapy services that help athletes perform at their peak and recover faster between training sessions. Whether you're dealing with chronic tension, acute injuries, or simply need regular maintenance, our mobile sports massage service brings professional care to your gym.
+        </p>
+        <p>
+          Book a session today and exreviewperience the difference professional sports massage can make to your training and performance.
+        </p>
+        <div className="enquire-button-container">
+          <a href="tel:07714459384" className="enquire-btn">Book Session</a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ReviewCarousel() {
+  const [currentReview, setCurrentReview] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+
+  const reviews = [
+    {
+      id: 1,
+      name: "Jake Thompson",
+      gym: "Elite Boxing Academy",
+      text: "Root Rise Move transformed our gym with a complete custom ring setup. The quality is outstanding and the canvas design really makes our fights look professional. Highly recommended!",
+      rating: 5
+    },
+    {
+      id: 2,
+      name: "Sarah Mitchell",
+      gym: "Knockout Fitness",
+      text: "Amazing service from start to finish. The custom corner pads and rope covers exceeded our expectations. The team was professional and delivered exactly what they promised.",
+      rating: 5
+    },
+    {
+      id: 3,
+      name: "Marcus Rodriguez",
+      gym: "Champions MMA",
+      text: "We've worked with Root Rise Move for multiple events. Their attention to detail and quality craftsmanship is unmatched. Our ring always looks incredible on fight night.",
+      rating: 5
+    },
+    {
+      id: 4,
+      name: "Lisa Chen",
+      gym: "Urban Fight Club",
+      text: "The custom bags and ring accessories have completely elevated our gym's appearance. Members constantly comment on how professional everything looks. Worth every penny!",
+      rating: 5
+    },
+    {
+      id: 5,
+      name: "Tommy O'Brien",
+      gym: "Iron Fist Boxing",
+      text: "Loz's sports massage service is incredible. Having professional recovery support right at our gym has made a huge difference for our fighters' performance and injury prevention.",
+      rating: 5
+    }
+  ];
+
+  // Auto-play functionality
+  React.useEffect(() => {
+    let interval;
+    if (isAutoPlaying) {
+      interval = setInterval(() => {
+        setCurrentReview((prev) => (prev + 1) % reviews.length);
+      }, 5000); // Change review every 5 seconds
+    }
+    return () => clearInterval(interval);
+  }, [isAutoPlaying, reviews.length]);
+
+  const nextReview = () => {
+    setCurrentReview((prev) => (prev + 1) % reviews.length);
+  };
+
+  const prevReview = () => {
+    setCurrentReview((prev) => (prev - 1 + reviews.length) % reviews.length);
+  };
+
+  const goToReview = (index) => {
+    setCurrentReview(index);
+  };
+
+  const handleMouseEnter = () => setIsAutoPlaying(false);
+  const handleMouseLeave = () => setIsAutoPlaying(true);
+
+  const renderStars = (rating) => {
+    return Array.from({ length: 5 }, (_, i) => (
+      <span key={i} className={`star ${i < rating ? 'filled' : ''}`}>★</span>
+    ));
+  };
+
+  return (
+    <div className="review-carousel" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+      <div className="review-carousel-header">
+        <h2>What Our Clients Say</h2>
+        <p>Trusted by gyms and promoters across the UK</p>
+      </div>
+      
+      <div className="review-carousel-container">
+        <button className="review-nav review-nav-prev" onClick={prevReview} aria-label="Previous review">
+          <FaChevronLeft />
+        </button>
+        
+        <div className="review-slides">
+          {reviews.map((review, index) => (
+            <div 
+              key={review.id}
+              className={`review-slide ${index === currentReview ? 'active' : ''}`}
+            >
+              <div className="review-content">
+                <div className="review-stars">
+                  {renderStars(review.rating)}
+                </div>
+                <blockquote className="review-text">
+                  "{review.text}"
+                </blockquote>
+                <div className="review-author">
+                  <strong>{review.name}</strong>
+                  <span className="review-gym">{review.gym}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        
+        <button className="review-nav review-nav-next" onClick={nextReview} aria-label="Next review">
+          <FaChevronRight />
+        </button>
+      </div>
+      
+      <div className="review-indicators">
+        {reviews.map((_, index) => (
+          <button
+            key={index}
+            className={`review-indicator ${index === currentReview ? 'active' : ''}`}
+            onClick={() => goToReview(index)}
+            aria-label={`Go to review ${index + 1}`}
+          />
+        ))}
+      </div>
     </div>
   );
 }

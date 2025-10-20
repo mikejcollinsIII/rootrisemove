@@ -6,18 +6,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Karla:wght@700&display=swap');
 
 :root {
-  --primary: #fff;
-  --secondary: #222;
-  --accent: #fff;
-  --gray: #f5f5f5;
+  --primary: #f5f1e1;
+  --secondary: #4c7a6a;
+  --accent: #8d6b94;
+  --gray: #f5f1e1;
   --font-main: 'Montserrat', Arial, sans-serif;
   --font-heading: 'Karla', Arial, sans-serif;
-  --black: #000;
-  --white: #fff;
+  --black: #4c7a6a;
+  --white: #f5f1e1;
+  --purple: #8d6b94;
+  --green: #4caf50;
+  --cream: #f9f3e6;
 }
 
 p {
-  color: #fff;
+  color: #f5f1e1;
 }
 
 html, body {
@@ -43,8 +46,8 @@ body {
 }
 
 .header {
-  background: var(--black);
-  color: var(--accent);
+  background: var(--primary);
+  color: var(--black);
   padding: 2rem 3.5rem;
   position: relative;
   width: 100%;
@@ -59,7 +62,7 @@ body {
     left: 0;
     width: 100%;
     height: 15px;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.0) 100%);
+    background: linear-gradient(to bottom, rgba(245,241,225,0.8) 0%, rgba(245,241,225,0.4) 50%, rgba(245,241,225,0.0) 100%);
     backdrop-filter: blur(1px);
     -webkit-backdrop-filter: blur(1px);
     z-index: 5;
@@ -90,7 +93,7 @@ body {
     cursor: pointer;
 
     &:hover {
-      color: #ffd600;
+      color: #8d6b94;
     }
 
     @media screen and (max-width: 600px) {
@@ -141,9 +144,9 @@ body {
   nav {
     margin-top: 1rem;
     padding-bottom: 20px;
-    border-bottom: 1px solid white;
+    border-bottom: 1px solid #4c7a6a;
     a {
-      color: var(--accent);
+      color: var(--black);
       text-decoration: none;
       font-weight: 600;
       font-size: 1.5rem;
@@ -151,7 +154,7 @@ body {
       margin: 0 0 2.5rem 3.5rem;
       letter-spacing: 4px;
       &:hover {
-        color: #ffd600;
+        color: #8d6b94;
       }
 
       &:first-child {
@@ -179,7 +182,7 @@ body {
   }
 }
 .header-phone {
-  color: #fff;
+  color: #4c7a6a;
   font-size: 1.7rem;
   font-weight: 700;
   text-decoration: none;
@@ -201,8 +204,8 @@ body {
 
 .header-phone:hover,
 .header-phone:focus {
-  background: #fff;
-  color: #111;
+  background: #8d6b94;
+  color: #f5f1e1;
 }
 
 .header-media {
@@ -259,7 +262,7 @@ body {
 
 .about-highlight {
   background: transparent;
-  color: #fff;
+  color: #f5f1e1;
   border-radius: 12px;
   box-shadow: 0 2px 16px rgba(0,0,0,0.08);
   padding: 2rem 2.5rem;
@@ -267,13 +270,13 @@ body {
   text-align: left;
   .about-highlight-text {
     h2, h3 {
-      color: #fff !important;
+      color: #f5f1e1 !important;
       font-family: var(--font-heading);
       letter-spacing: 2px;
       font-size: 3rem;
     }
     p {
-      color: #fff !important;
+      color: #f5f1e1 !important;
       font-size: 1.5rem;
       line-height: 1.5;
     }
@@ -285,7 +288,7 @@ body {
     li {
       font-size: 1.25em;
       margin-bottom: 0.5em;
-      color: #fff;
+      color: #f5f1e1;
       line-height: 1.7;
     }
   }
@@ -305,7 +308,7 @@ body {
   border-radius: 0;
   box-shadow: 0 2px 16px rgba(0,0,0,0.08);
   background: transparent;
-  color: #fff;
+  color: #f5f1e1;
   display: flex;
   align-items: center;
   padding: 2rem;
@@ -330,10 +333,10 @@ body {
     justify-content: center;
     padding-right: 2.5rem;
     h2, h3 {
-      color: #fff !important;
+      color: #f5f1e1 !important;
     }
     p {
-      color: #fff !important;
+      color: #f5f1e1 !important;
     }
   }
 }
@@ -343,10 +346,10 @@ body {
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
   align-items: stretch;
-  border: 2px solid var(--primary, #b71c1c);
+  border: 2px solid var(--primary, #f5f1e1);
   border-radius: 10px;
   padding: 1rem 0.5rem;
-  background: transparent;
+  background: #f5f1e1;
 }
 
 .stages-indicator .stage {
@@ -360,8 +363,8 @@ body {
   text-align: center;
   padding: 2rem 1.5rem;
   background-color: var(--black);
-  border: solid var(--white) 1px;
-  color: var(--white);
+  border: solid var(--primary) 1px;
+  color: var(--primary);
   border-radius: 10px;
   box-shadow: 0 2px 12px rgba(0,0,0,0.07);
   transition: box-shadow 0.6s ease, background 0.6s ease, transform 0.4s ease, border 0.6s ease;
@@ -376,7 +379,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(230,57,70,0.15) 0%, rgba(255,23,68,0.15) 50%, rgba(194,24,91,0.15) 100%);
+    background: linear-gradient(135deg, rgba(141,107,148,0.15) 0%, rgba(141,107,148,0.25) 50%, rgba(141,107,148,0.15) 100%);
     opacity: 0;
     transition: opacity 0.8s cubic-bezier(.4,1.4,.6,1), background 0.8s ease;
     z-index: 0;
@@ -385,14 +388,14 @@ body {
   
   &:hover,
   &:focus {
-    box-shadow: 0 12px 35px rgba(128, 128, 128, 0.4), 0 0 25px rgba(169, 169, 169, 0.2);
-    color: #fff;
+    box-shadow: 0 12px 35px rgba(141, 107, 148, 0.4), 0 0 25px rgba(141, 107, 148, 0.2);
+    color: #f5f1e1;
     transform: translateY(-6px) scale(1.025);
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(245, 241, 225, 0.4);
     
     &::before {
       opacity: 0.9;
-      background: linear-gradient(135deg, #808080 0%, #a9a9a9 50%, #696969 100%);
+      background: linear-gradient(135deg, #8d6b94 0%, #a87fb0 50%, #7a5982 100%);
     }
   }
   
@@ -444,19 +447,19 @@ body {
 }
 
 .stages-indicator .stage-num {
-  color: #888;
+  color: #8d6b94;
   font-size: 1.1rem;
   font-weight: bold;
   position: static;
   line-height: 1;
 
   &:hover {
-    color: var(--white);
+    color: var(--primary);
   }
 
   &::after {
     content: ".";
-    color: #888;
+    color: #8d6b94;
     font-size: 1.1rem;
     font-weight: bold;
     margin-left: 0.1em;
@@ -470,7 +473,7 @@ body {
   width: 100%;
   margin: 0 auto 1.2rem auto;
   font-size: 2.8rem;
-  color: #222;
+  color: #4c7a6a;
   z-index: 1;
   margin-bottom: 0;
   margin-top: 1.2rem;
@@ -606,25 +609,25 @@ body {
   border-radius: 10px;
   position: relative;
 
-  // Header social links with grey hover
+  // Header social links with purple hover
   .header-social & {
     &:focus,
     &:hover {
-      color: #fff;
+      color: #f5f1e1;
       transform: translateY(-2px) scale(1.1);
-      box-shadow: 0 8px 25px rgba(128, 128, 128, 0.4), 0 0 15px rgba(169, 169, 169, 0.3);
-      background: linear-gradient(135deg, #808080 0%, #a9a9a9 50%, #696969 100%);
+      box-shadow: 0 8px 25px rgba(141, 107, 148, 0.4), 0 0 15px rgba(141, 107, 148, 0.3);
+      background: linear-gradient(135deg, #8d6b94 0%, #a87fb0 50%, #7a5982 100%);
     }
   }
 
-  // Footer social links with inverse colors
+  // Footer social links with cream/purple theme
   .main-contact-social & {
     &:focus,
     &:hover {
-      color: #000;
+      color: #4c7a6a;
       transform: translateY(-2px) scale(1.1);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 0, 0, 0.2);
-      background: #fff;
+      box-shadow: 0 8px 25px rgba(245, 241, 225, 0.3), 0 0 15px rgba(245, 241, 225, 0.2);
+      background: #f5f1e1;
     }
   }
 }
@@ -635,8 +638,8 @@ body {
 }
 
 footer.footer {
-  background: #000;
-  color: #fff;
+  background: #4c7a6a;
+  color: #f5f1e1;
   text-align: center;
   padding: 0;
   font-size: 1rem;
@@ -648,6 +651,7 @@ footer.footer {
     box-shadow: none;
     margin: 0;
     padding: 2rem 1rem 1rem 1rem;
+    background: #4c7a6a;
   }
   
   p {
@@ -688,7 +692,7 @@ footer.footer {
       max-width: 600px;
       min-width: 60px;
       height: 3px;
-      background: linear-gradient(90deg, #111111 0%, #ffffff 100%);
+      background: linear-gradient(90deg, #8d6b94 0%, #4c7a6a 50%, #f5f1e1 100%);
       border-radius: 2px;
       opacity: 0.98;
       transition: width 0.7s cubic-bezier(.4,1.4,.6,1), opacity 0.2s;
@@ -706,9 +710,9 @@ footer.footer {
   padding: 0.85em 2.2em;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #fff;
-  background: #808080;
-  border: 1.5px solid #808080;
+  color: #f5f1e1;
+  background: #8d6b94;
+  border: 1.5px solid #8d6b94;
   border-radius: 6px;
   box-shadow: 0 2px 12px rgba(0,0,0,0.10);
   text-decoration: none;
@@ -720,9 +724,9 @@ footer.footer {
   text-align: center;
   &:hover,
   &:focus {
-    background: #fff;
-    color: #808080;
-    border: 1.5px solid #808080;
+    background: #f5f1e1;
+    color: #8d6b94;
+    border: 1.5px solid #8d6b94;
     box-shadow: 0 4px 18px rgba(0,0,0,0.10);
     transform: translateY(-2px) scale(1.03);
   }
@@ -1653,8 +1657,8 @@ footer.footer {
 }
 
 .header-social .social-link svg {
-  width: 20px;
-  height: 20px;
+  width: 32px;
+  height: 32px;
 }
 
 .footer a {
@@ -1677,4 +1681,239 @@ footer.footer {
   color: #fff;
   letter-spacing: 0.5px;
   line-height: 1.5;
+}
+
+// Sports Therapist specific styles
+.sports-therapist {
+  background: #4c7a6a;
+  color: #f5f1e1;
+  
+  .about-highlight-text {
+    h3 {
+      color: #f5f1e1 !important;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    p {
+      color: #f5f1e1 !important;
+    }
+  }
+  
+  .about-highlight-img {
+    background: rgba(245, 241, 225, 0.3);
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15), 0 2px 8px rgba(0,0,0,0.1);
+    border: 2px solid rgba(141, 107, 148, 0.6);
+    
+    img {
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      width: 100%;
+      height: auto;
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .about-highlight-img {
+      order: -1; // Put image first on mobile
+      margin-bottom: 2rem;
+    }
+  }
+}
+
+/* Review Carousel Styles */
+.review-carousel {
+  padding: 80px 0;
+  background: var(--cream);
+  text-align: center;
+}
+
+.review-carousel-header {
+  margin-bottom: 60px;
+  
+  h2 {
+    color: var(--purple) !important;
+    margin-bottom: 20px;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--green));
+      border-radius: 2px;
+    }
+  }
+  
+  p {
+    color: var(--black) !important;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+.review-carousel-container {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 80px;
+  
+  @media (max-width: 768px) {
+    padding: 0 60px;
+  }
+}
+
+.review-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--purple);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+  font-size: 18px;
+  
+  &:hover {
+    background: var(--green);
+    transform: translateY(-50%) scale(1.1);
+  }
+  
+  @media (max-width: 768px) {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}
+
+.review-nav-prev {
+  left: 0;
+}
+
+.review-nav-next {
+  right: 0;
+}
+
+.review-slides {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+}
+
+.review-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.5s ease-in-out;
+  
+  &.active {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.review-content {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 2px solid var(--purple);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  
+  @media (max-width: 768px) {
+    padding: 30px 20px;
+  }
+}
+
+.review-stars {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 20px;
+  
+  .star {
+    font-size: 24px;
+    
+    &.filled {
+      color: #ffd700;
+    }
+    
+    &:not(.filled) {
+      color: #ddd;
+    }
+  }
+}
+
+.review-text {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  color: var(--black) !important;
+  font-style: italic;
+  
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
+}
+
+.review-author {
+  strong {
+    display: block;
+    color: var(--purple) !important;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  
+  .review-gym {
+    color: var(--black) !important;
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+.review-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.review-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: #ddd;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  &.active {
+    background: var(--purple);
+    transform: scale(1.3);
+  }
+  
+  &:hover {
+    background: var(--green);
+  }
 }
