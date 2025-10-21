@@ -10,12 +10,11 @@ import {
   HeaderMedia, 
   AboutHighlight, 
   HomeHighlight, 
-  Products, 
-  About, 
   Contact,
   Gallery,
   SportsTherapist,
-  ReviewCarousel
+  ReviewCarousel,
+  FAQ
 } from './components.jsx';
 
 const CONFIG = {
@@ -29,22 +28,22 @@ function Main() {
     <>
       <SportsTherapist />
       <ReviewCarousel />
-      <div className="wrapper">
+      {/* <div className="wrapper"> */}
 
            {/* <section id="product-tagline">
             <h2>Product Tagline</h2>
             <p>Showcase your unique boxing ring designs here.</p>
           </section> */}
-          <section className="fullwidth-title-widget">
+          {/* <section className="fullwidth-title-widget">
             <h1>About Custom Boxing Rings</h1>
           </section> 
           <HomeHighlight />
 
 
-       </div>
-      <div className="wrapper_stages"> 
+       </div> */}
+      {/* <div className="wrapper_stages"> 
         <StagesIndicator current={1} />
-      </div>
+      </div> */}
     </>
             </Body>
   );
@@ -56,8 +55,7 @@ const App = () => (
     <Header />
     <Routes>
       <Route path="/" element={<Main />} />
-      <Route path="/products" element={<Products />} />
-      <Route path="/about" element={<About />} />
+      <Route path="/faq" element={<FAQ />} />
       <Route path="/contact" element={<Contact />} />
     </Routes>
     <Footer />

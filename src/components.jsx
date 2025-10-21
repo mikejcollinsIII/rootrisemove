@@ -37,14 +37,12 @@ export function Header() {
       </button>
       <nav className="desktop-nav">
         <Link to="/">Home</Link>
-        <Link to="/products">Products</Link>
-        <Link to="/about">About</Link>
+        <Link to="/faq">FAQ</Link>
         <Link to="/contact">Contact</Link>
       </nav>
       <nav id="mobile-menu" className={`mobile-menu${menuOpen ? ' open' : ''}`} role="menu">
         <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
-        <Link to="/products" onClick={() => setMenuOpen(false)}>Products</Link>
-        <Link to="/about" onClick={() => setMenuOpen(false)}>About</Link>
+        <Link to="/faq" onClick={() => setMenuOpen(false)}>FAQ</Link>
         <Link to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
       </nav>
     </header>
@@ -199,8 +197,130 @@ export function Contact() {
     <CentralContainer>
       <Body>
         <section id="contact">
-          <h2>Contact</h2>
-          <p>Email us at info@customboxingrings.com</p>
+          <h2>Location & Booking</h2>
+          <div className="about-highlight about-highlight-flex">
+            <div className="about-highlight-text">
+              <h3>📍 Based in Siren Pole & Aerial, Borough Rd, Darwen, BB3 1PW</h3>
+              
+              <div style={{ marginTop: '2rem' }}>
+                <h4>Contact & Booking:</h4>
+                <p>📞 <strong>Call/Text:</strong> <a href="tel:07714459384" style={{ color: '#f5f1e1', textDecoration: 'underline' }}>07714459384</a></p>
+                <p>📧 <strong>Email:</strong> <a href="mailto:lauren.rootrise@outlook.com" style={{ color: '#f5f1e1', textDecoration: 'underline' }}>lauren.rootrise@outlook.com</a></p>
+                <p>📅 <strong>Book Online:</strong> <a href="https://clientportal.uk.zandahealth.com/clientportal/rootrisesportsmassage" target="_blank" rel="noopener noreferrer" style={{ color: '#f5f1e1', textDecoration: 'underline' }}>Online Booking Portal</a></p>
+              </div>
+
+              <div style={{ marginTop: '2rem' }}>
+                <h4>Payment & Policies:</h4>
+                <p><strong>Payment:</strong> Cash and online payments accepted.</p>
+                <p><strong>Cancellation Policy:</strong> Please provide at least 48 hours' notice for cancellations or rescheduling. A 50% deposit is required at the time of booking to secure your appointment. Deposits are non-refundable, but if you need to reschedule, your deposit can be transferred to another appointment within the 48-hour cancellation period.</p>
+              </div>
+
+              <div style={{ marginTop: '2rem' }}>
+                <h4>Accessibility:</h4>
+                <p>Please note - the treatment room is located down a flight of stairs.</p>
+                <p>If you have mobility needs or cannot manage stairs, mobile sessions can be arranged. Please contact me to discuss options.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div className="enquire-button-container">
+            <a href="tel:07714459384" className="enquire-btn">Call Now</a>
+            <a href="https://clientportal.uk.zandahealth.com/clientportal/rootrisesportsmassage" target="_blank" rel="noopener noreferrer" className="gallery-btn">Book Online</a>
+          </div>
+        </section>
+      </Body>
+    </CentralContainer>
+  );
+}
+
+export function FAQ() {
+  const faqs = [
+    {
+      id: 1,
+      question: "Do I need to be an athlete to book a sports massage?",
+      answer: "Not at all! Despite its name, Sports Massage is for anyone who wants to reduce pain, improve mobility, or just feel better in their body."
+    },
+    {
+      id: 2,
+      question: "What should I wear for my session?",
+      answer: "Loose, comfortable clothing is best, and you can always bring a pair of shorts with you. You might need to adjust or remove layers depending on the area being treated, but towels and blankets are used to ensure comfort and privacy."
+    },
+    {
+      id: 3,
+      question: "Is sports massage painful?",
+      answer: "Some pressure or mild discomfort is completely normal during a sports massage treatment, but it should never be unbearable. I will always check-in with you and work within your pain threshold and comfort level."
+    },
+    {
+      id: 4,
+      question: "How long should I book - 60 or 90 minutes?",
+      answer: "A 60 minute session is ideal for general maintenance, recovery, or focusing on one main area of tension.\n\nA 90 minute session covers multiple areas or allows a full body approach, ideal if you're training intensely or just want that extra bit of relaxation.\n\nContact me if you're undecided about which appointment you should book."
+    },
+    {
+      id: 5,
+      question: "How often should I get a sports massage?",
+      answer: "This all depends on your goals! Some people benefit from monthly maintenance, while others book weekly sessions for recovery and performance. We will always discuss this in your appointment."
+    },
+    {
+      id: 6,
+      question: "What happens in my first appointment?",
+      answer: "We'll start with an initial consultation to discuss your needs and health history. This is then followed by specific assessments, including posture, range of movement, and any other relevant tests, to understand your body's unique requirements. From there, I'll create a tailored massage plan targeting your areas of tension, supporting recovery, and improving mobility. Throughout the session, I'll check in with you to ensure pressure and techniques are comfortable, and I'll provide aftercare advice and programmes to help you maintain the benefits."
+    },
+    {
+      id: 7,
+      question: "Do you offer packages and memberships?",
+      answer: "Yes! I offer flexible packages (3–5 sessions) and memberships (monthly massages at a discounted rate). Please see the Packages & Memberships section of the website."
+    },
+    {
+      id: 8,
+      question: "How do I get a membership?",
+      answer: "Sign up directly with me. Memberships renew monthly, giving you a massage each month at a reduced rate. You can upgrade or cancel anytime."
+    },
+    {
+      id: 9,
+      question: "Do you offer gift vouchers?",
+      answer: "Yes! Perfect for birthdays, Christmas, or treating someone special."
+    }
+  ];
+
+  const [openFAQ, setOpenFAQ] = useState(null);
+
+  const toggleFAQ = (id) => {
+    setOpenFAQ(openFAQ === id ? null : id);
+  };
+
+  return (
+    <CentralContainer>
+      <Body>
+        <section id="faq">
+          <h2>Frequently Asked Questions</h2>
+          <div className="about-highlight">
+            <div className="faq-container">
+              {faqs.map((faq) => (
+                <div key={faq.id} className="faq-item">
+                  <button 
+                    className={`faq-question ${openFAQ === faq.id ? 'active' : ''}`}
+                    onClick={() => toggleFAQ(faq.id)}
+                    aria-expanded={openFAQ === faq.id}
+                  >
+                    <span>{faq.question}</span>
+                    <span className="faq-icon">{openFAQ === faq.id ? '−' : '+'}</span>
+                  </button>
+                  <div className={`faq-answer ${openFAQ === faq.id ? 'open' : ''}`}>
+                    <div className="faq-answer-content">
+                      {faq.answer.split('\n\n').map((paragraph, index) => (
+                        <p key={index}>{paragraph}</p>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            
+            <div className="enquire-button-container" style={{ marginTop: '3rem' }}>
+              <a href="tel:07714459384" className="enquire-btn">Book Now</a>
+              <a href="https://clientportal.uk.zandahealth.com/clientportal/rootrisesportsmassage" target="_blank" rel="noopener noreferrer" className="gallery-btn">Online Booking</a>
+            </div>
+          </div>
         </section>
       </Body>
     </CentralContainer>
@@ -460,26 +580,102 @@ export function Gallery() {
 
 export function SportsTherapist() {
   return (
-    <div className="about-highlight about-highlight-flex sports-therapist">
-      <div className="about-highlight-img">
-        <img src={lozImage} alt="Loz - Sports Massage Therapist" />
-      </div>
-      <div className="about-highlight-text">
-        <h3>Meet Your Sports Masseuse</h3>
-        <p>
-          Meet Loz, our experienced sports massage therapist who brings professional recovery and injury prevention services directly to your training facility. With years of experience working with combat sports athletes, Loz understands the unique demands placed on fighters' bodies.
-        </p>
-        <p>
-          From deep tissue massage to injury rehabilitation, Loz provides comprehensive sports therapy services that help athletes perform at their peak and recover faster between training sessions. Whether you're dealing with chronic tension, acute injuries, or simply need regular maintenance, our mobile sports massage service brings professional care to your gym.
-        </p>
-        <p>
-          Book a session today and exreviewperience the difference professional sports massage can make to your training and performance.
-        </p>
-        <div className="enquire-button-container">
-          <a href="tel:07714459384" className="enquire-btn">Book Session</a>
+    <>
+      <div className="about-highlight about-highlight-flex sports-therapist">
+        <div className="about-highlight-img">
+          <img src={lozImage} alt="Lauren - Sports Massage Therapist" />
+        </div>
+        <div className="about-highlight-text">
+          <h3>Meet Your Therapist</h3>
+          <p>
+            Hi, I'm Lauren, a Sports Massage Therapist in Darwen, Lancashire.
+          </p>
+          <p>
+            I'm passionate about all things fitness and wellbeing, and I love helping people to feel their best - free from tension and pain, and balanced in both body and mind.
+          </p>
+          <p>
+            Alongside my work as a Sports Massage Therapist, I'm a certified Aerial Hoop Instructor, Gym Instructor, and I'm currently working towards my Level 3 Personal Trainer qualification. I combine massage techniques, personalised guidance, and tailored sessions to meet your body's unique needs - whether that's recovering from the gym, training for an event, preventing or managing an injury, or simply just to wind down after a busy week.
+          </p>
+          <div className="enquire-button-container">
+            <a href="tel:07714459384" className="enquire-btn">Book Session</a>
+          </div>
         </div>
       </div>
-    </div>
+
+      <div className="sports-massage-info">
+        <div className="about-highlight">
+          <div className="about-highlight-text">
+            <h3>Why Sports Massage?</h3>
+            <p>
+              Sports massage isn't just for athletes. In fact, it's for anyone who wants to move more freely, feel less tension, and support their overall wellbeing. You might be training hard, recovering from an injury, sitting at a desk for hours each day, or just juggling the demands of everyday life. All of these things can cause aches, tightness, or discomfort. A sports massage helps to ease those areas, improve mobility, and leave your body feeling lighter, more balanced, and ready to take on whatever comes your way.
+            </p>
+
+            <h4>Benefits</h4>
+            <ul className="benefits-list">
+              <li>Reduce muscle tension & stiffness</li>
+              <li>Improve recovery & performance</li>
+              <li>Prevent or manage injuries</li>
+              <li>Relieve stress & boost wellbeing</li>
+              <li>Improve mobility & flexibility</li>
+            </ul>
+
+            <h4>Who can benefit?</h4>
+            <p>
+              Pretty much everyone! Sports massage can help anyone who wants to feel looser, move better, and reduce tension. Some examples include:
+            </p>
+            <ul className="who-benefits-list">
+              <li><strong>Athletes & gym-goers</strong> - whether you're training for an event, lifting weights, or building endurance</li>
+              <li><strong>Aerialists, pole dancers & other movement artists</strong> - to improve mobility, prevent injuries, and recover faster</li>
+              <li><strong>Musicians & performers</strong> - to ease repetitive strain, tension, and posture-related discomfort</li>
+              <li><strong>Office workers & desk-bound folks</strong> - easing back, neck, and shoulder stiffness</li>
+              <li><strong>Manual workers & tradespeople</strong> - to relieve tight muscles and prevent overuse injuries</li>
+              <li><strong>Busy parents or anyone juggling life</strong> - finding time to relax and recharge</li>
+              <li><strong>Anyone experiencing aches, pains, or stress</strong> - everyday life can affect us all, and massage helps</li>
+            </ul>
+
+            <div className="what-to-expect-section">
+              <h4>What to expect</h4>
+              <p>
+                Every session begins with a consultation to discuss your specific needs, goals, and health history.
+              </p>
+              <p>
+                This is followed by a physical assessment to understand your body's unique requirements, including posture, range of movement, and any relevant special tests.
+              </p>
+              <p>
+                I then provide a tailored massage, checking in as needed to ensure your comfort.
+              </p>
+              <p>
+                You'll also receive aftercare advice to help maintain your results and keep your body moving well.
+              </p>
+            </div>
+
+            <div className="before-after-care-section">
+              <h4>Before & After Care Tips</h4>
+              <p style={{ marginBottom: '1rem', fontStyle: 'italic' }}>
+                To get the most out of your sports massage in Darwen.
+              </p>
+              
+              <div className="care-tips">
+                <div className="care-tip-section">
+                  <h5>Before:</h5>
+                  <p>Hydrate well, have a light meal or snack (but avoid anything heavy), and wear comfortable clothing.</p>
+                </div>
+                
+                <div className="care-tip-section">
+                  <h5>After:</h5>
+                  <p>Drink plenty of water, take it easy on strenuous exercise for the rest of the day, and continue with any stretches, mobility drills, or strengthening exercises recommended during your session to maintain your results.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="enquire-button-container">
+              <a href="tel:07714459384" className="enquire-btn">Book Now</a>
+              <a href="https://clientportal.uk.zandahealth.com/clientportal/rootrisesportsmassage" target="_blank" rel="noopener noreferrer" className="gallery-btn">Online Booking</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }
 
