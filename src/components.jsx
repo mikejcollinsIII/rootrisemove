@@ -597,7 +597,7 @@ export function SportsTherapist() {
             Alongside my work as a Sports Massage Therapist, I'm a certified Aerial Hoop Instructor, Gym Instructor, and I'm currently working towards my Level 3 Personal Trainer qualification. I combine massage techniques, personalised guidance, and tailored sessions to meet your body's unique needs - whether that's recovering from the gym, training for an event, preventing or managing an injury, or simply just to wind down after a busy week.
           </p>
           <div className="enquire-button-container">
-            <a href="tel:07714459384" className="enquire-btn">Book Session</a>
+            <a href="https://clientportal.uk.zandahealth.com/clientportal/rootrisesportsmassage" target="_blank" rel="noopener noreferrer" className="enquire-btn">Book Online</a>
           </div>
         </div>
       </div>
@@ -666,11 +666,6 @@ export function SportsTherapist() {
                   <p>Drink plenty of water, take it easy on strenuous exercise for the rest of the day, and continue with any stretches, mobility drills, or strengthening exercises recommended during your session to maintain your results.</p>
                 </div>
               </div>
-            </div>
-
-            <div className="enquire-button-container">
-              <a href="tel:07714459384" className="enquire-btn">Book Now</a>
-              <a href="https://clientportal.uk.zandahealth.com/clientportal/rootrisesportsmassage" target="_blank" rel="noopener noreferrer" className="gallery-btn">Online Booking</a>
             </div>
           </div>
         </div>
