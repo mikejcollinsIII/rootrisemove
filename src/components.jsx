@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { FaPencilRuler, FaCheckCircle, FaIndustry, FaShippingFast, FaTimes, FaChevronLeft, FaChevronRight, FaFacebookF, FaInstagram, FaStar } from 'react-icons/fa';
 import { useState } from 'react';
 import headerImage from './assets/rs=w_1023,m.webp';
-import logoImage from './assets/logo/thumbnail_Root&Rise.png';
+import logoImage from './assets/logo/rootrisemove.png';
 import lozImage from './assets/loz.png';
 
 export function Header() {
@@ -12,7 +12,7 @@ export function Header() {
     <header className="header">
       <div className="header-row">
         <Link to="/" style={{ textDecoration: 'none', color: 'inherit' }} className="header-logo-link">
-          <img src={logoImage} alt="Custom Boxing Rings" className="header-logo" />
+          <img src={logoImage} alt="Root Rise Move" className="header-logo" width="120" height="120px" />
         </Link>
         <div className="header-right">
           <div className="header-social">
@@ -52,7 +52,7 @@ export function Header() {
 export function HeaderMedia()  {
   return (
     <div className="header-media">
-      <img src={headerImage} alt="Custom Boxing Ring" />
+      <img src={headerImage} alt="Root Rise Move" />
     </div>
   );
 };
@@ -71,7 +71,7 @@ export function Footer() {
             <a href="tel:07714459384" style={{ textDecoration: 'none' }}>Enquire</a>
           </div>
           <div className="main-contact-link-col main-contact-social">
-            <a href="https://facebook.com/customboxingrings" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="social-link">
+            <a href="https://facebook.com/rootrisemove" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="social-link">
               <FaFacebookF size={24} />
             </a>
             <a href="https://www.instagram.com/rootrise.move/#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="social-link">
@@ -681,37 +681,9 @@ export function ReviewCarousel() {
   const reviews = [
     {
       id: 1,
-      name: "Jake Thompson",
-      gym: "Elite Boxing Academy",
-      text: "Root Rise Move transformed our gym with a complete custom ring setup. The quality is outstanding and the canvas design really makes our fights look professional. Highly recommended!",
-      rating: 5
-    },
-    {
-      id: 2,
-      name: "Sarah Mitchell",
-      gym: "Knockout Fitness",
-      text: "Amazing service from start to finish. The custom corner pads and rope covers exceeded our expectations. The team was professional and delivered exactly what they promised.",
-      rating: 5
-    },
-    {
-      id: 3,
-      name: "Marcus Rodriguez",
-      gym: "Champions MMA",
-      text: "We've worked with Root Rise Move for multiple events. Their attention to detail and quality craftsmanship is unmatched. Our ring always looks incredible on fight night.",
-      rating: 5
-    },
-    {
-      id: 4,
-      name: "Lisa Chen",
-      gym: "Urban Fight Club",
-      text: "The custom bags and ring accessories have completely elevated our gym's appearance. Members constantly comment on how professional everything looks. Worth every penny!",
-      rating: 5
-    },
-    {
-      id: 5,
-      name: "Tommy O'Brien",
-      gym: "Iron Fist Boxing",
-      text: "Loz's sports massage service is incredible. Having professional recovery support right at our gym has made a huge difference for our fighters' performance and injury prevention.",
+      name: "Ryan Corbett",
+      // gym: "Elite Boxing Academy",
+      text: "I’ve been seeing Lauren for sports massage and I can’t recommend her enough. I came in with a bad shoulder, plus ongoing pain in my feet and calves, and the difference she’s made is incredible. She has a real understanding of how the body works, quickly found the root of the problems, and tailored each session to target the areas I needed most. Not only has she helped relieve the pain, but she’s also given me advice on how to prevent it coming back. Lauren is professional, friendly, and clearly passionate about what she does — exactly what you want in a therapist. If you’re dealing with aches, pains, or sports-related issues, go and see her!",
       rating: 5
     }
   ];
