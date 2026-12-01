@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './style.scss';
+import { ContentProvider } from './content/ContentProvider.jsx';
 import { 
   Header, 
   Footer, 
@@ -50,6 +51,7 @@ function Main() {
 }
 
 const App = () => (
+  <ContentProvider>
   <BrowserRouter >
     <HeaderMedia />
     <Header />
@@ -60,6 +62,7 @@ const App = () => (
     </Routes>
     <Footer />
   </BrowserRouter>
+  </ContentProvider>
 );
 
 ReactDOM.createRoot(document.getElementById('app')).render(<App />);

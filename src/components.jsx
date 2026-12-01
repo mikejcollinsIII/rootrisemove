@@ -5,25 +5,29 @@ import { useState } from 'react';
 import headerImage from './assets/rs=w_1023,m.webp';
 import logoImage from './assets/logo/rootrisemove.png';
 import lozImage from './assets/loz.png';
+import { useContent, paragraphs, phoneHref } from './content/ContentProvider.jsx';
+import { imageUrl } from './content/sanity.js';
+import { GALLERY_CATEGORIES } from './content/defaults.js';
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { settings } = useContent();
   return (
     <header className="header">
       <div className="header-row">
         <Link to="/" style={{ textDecoration: 'none', color: 'inherit' }} className="header-logo-link">
-          <img src={logoImage} alt="Root Rise Move" className="header-logo" width="120" height="120px" />
+          <img src={imageUrl(settings.logoUrl, 240) || logoImage} alt={settings.logoAlt || settings.businessName} className="header-logo" width="120" height="120px" />
         </Link>
         <div className="header-right">
           <div className="header-social">
             {/* <a href="https://facebook.com/customboxingrings" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="social-link">
               <FaFacebookF size={20} />
             </a> */}
-            <a href="https://www.instagram.com/rootrise.move/#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="social-link">
+            <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="social-link">
               <FaInstagram size={32} />
             </a>
           </div>
-          <a className="header-phone" href="tel:07714459384">077144 59384</a>
+          <a className="header-phone" href={phoneHref(settings.phone)}>{settings.phone}</a>
         </div>
       </div>
       <button
@@ -50,38 +54,41 @@ export function Header() {
 }
 
 export function HeaderMedia()  {
+  const { settings } = useContent();
   return (
     <div className="header-media">
-      <img src={headerImage} alt="Root Rise Move" />
+      <img src={imageUrl(settings.headerImageUrl, 2000) || headerImage} alt={settings.headerImageAlt || settings.businessName} />
     </div>
   );
 };
 export function Footer() {
+  const { settings } = useContent();
+  const tel = phoneHref(settings.phone);
   return (
     <footer className="footer">
       <section className="main-contact-section">
         <div className="main-contact-links">
           <div className="main-contact-link-col">
-            <a href="tel:07714459384" style={{ textDecoration: 'none' }}>Phone: 077144 59384</a>
+            <a href={tel} style={{ textDecoration: 'none' }}>Phone: {settings.phone}</a>
           </div>
           <div className="main-contact-link-col">
-            <a href="mailto:info@rootrisemove.co.uk" style={{ textDecoration: 'none' }}>Email: info@rootrisemove.co.uk</a>
+            <a href={`mailto:${settings.email}`} style={{ textDecoration: 'none' }}>Email: {settings.email}</a>
           </div>
           <div className="main-contact-link-col">
-            <a href="tel:07714459384" style={{ textDecoration: 'none' }}>Enquire</a>
+            <a href={tel} style={{ textDecoration: 'none' }}>Enquire</a>
           </div>
           <div className="main-contact-link-col main-contact-social">
-            <a href="https://facebook.com/rootrisemove" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="social-link">
+            <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="social-link">
               <FaFacebookF size={24} />
             </a>
-            <a href="https://www.instagram.com/rootrise.move/#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="social-link">
+            <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="social-link">
               <FaInstagram size={24} />
             </a>
           </div>
         </div>
-        <a href="tel:07714459384" className="contact-btn" type="button">Contact</a>
+        <a href={tel} className="contact-btn" type="button">Contact</a>
       </section>
-      <p>&copy; 2025 Root Rise Move. All rights reserved. Website by <a href="https://yourwebsite.com">MJCIII</a></p>
+      <p>&copy; 2025 {settings.businessName}. All rights reserved. Website by <a href="https://yourwebsite.com">MJCIII</a></p>
     </footer>
   );
 }
@@ -193,39 +200,40 @@ export function About() {
 }
 
 export function Contact() {
+  const { settings, contact } = useContent();
+  const tel = phoneHref(settings.phone);
   return (
     <CentralContainer>
       <Body>
         <section id="contact">
-          <h2>Location & Booking</h2>
+          <h2>{contact.heading}</h2>
           <div className="about-highlight about-highlight-flex">
             <div className="about-highlight-text">
-              <h3>📍 Based in Siren Pole & Aerial, Borough Rd, Darwen, BB3 1PW</h3>
-              
+              <h3>📍 Based in {contact.location}</h3>
+
               <div style={{ marginTop: '2rem' }}>
                 <h4>Contact & Booking:</h4>
-                <p>📞 <strong>Call/Text:</strong> <a href="tel:07714459384" style={{ color: '#f5f1e1', textDecoration: 'underline' }}>07714459384</a></p>
-                <p>📧 <strong>Email:</strong> <a href="mailto:lauren.rootrise@outlook.com" style={{ color: '#f5f1e1', textDecoration: 'underline' }}>lauren.rootrise@outlook.com</a></p>
-                <p>📅 <strong>Book Online:</strong> <a href="https://clientportal.uk.zandahealth.com/clientportal/rootrisesportsmassage" target="_blank" rel="noopener noreferrer" style={{ color: '#f5f1e1', textDecoration: 'underline' }}>Online Booking Portal</a></p>
+                <p>📞 <strong>Call/Text:</strong> <a href={tel} style={{ color: '#f5f1e1', textDecoration: 'underline' }}>{settings.phone.replace(/\s+/g, '')}</a></p>
+                <p>📧 <strong>Email:</strong> <a href={`mailto:${contact.email}`} style={{ color: '#f5f1e1', textDecoration: 'underline' }}>{contact.email}</a></p>
+                <p>📅 <strong>Book Online:</strong> <a href={settings.bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#f5f1e1', textDecoration: 'underline' }}>Online Booking Portal</a></p>
               </div>
 
               <div style={{ marginTop: '2rem' }}>
                 <h4>Payment & Policies:</h4>
-                <p><strong>Payment:</strong> Cash and online payments accepted.</p>
-                <p><strong>Cancellation Policy:</strong> Please provide at least 48 hours' notice for cancellations or rescheduling. A 50% deposit is required at the time of booking to secure your appointment. Deposits are non-refundable, but if you need to reschedule, your deposit can be transferred to another appointment within the 48-hour cancellation period.</p>
+                <p><strong>Payment:</strong> {contact.payment}</p>
+                <p><strong>Cancellation Policy:</strong> {contact.cancellationPolicy}</p>
               </div>
 
               <div style={{ marginTop: '2rem' }}>
                 <h4>Accessibility:</h4>
-                <p>Please note - the treatment room is located down a flight of stairs.</p>
-                <p>If you have mobility needs or cannot manage stairs, mobile sessions can be arranged. Please contact me to discuss options.</p>
+                {paragraphs(contact.accessibility).map((p, i) => <p key={i}>{p}</p>)}
               </div>
             </div>
           </div>
-          
+
           <div className="enquire-button-container">
-            <a href="tel:07714459384" className="enquire-btn">Call Now</a>
-            <a href="https://clientportal.uk.zandahealth.com/clientportal/rootrisesportsmassage" target="_blank" rel="noopener noreferrer" className="gallery-btn">Book Online</a>
+            <a href={tel} className="enquire-btn">Call Now</a>
+            <a href={settings.bookingUrl} target="_blank" rel="noopener noreferrer" className="gallery-btn">Book Online</a>
           </div>
         </section>
       </Body>
@@ -234,53 +242,7 @@ export function Contact() {
 }
 
 export function FAQ() {
-  const faqs = [
-    {
-      id: 1,
-      question: "Do I need to be an athlete to book a sports massage?",
-      answer: "Not at all! Despite its name, Sports Massage is for anyone who wants to reduce pain, improve mobility, or just feel better in their body."
-    },
-    {
-      id: 2,
-      question: "What should I wear for my session?",
-      answer: "Loose, comfortable clothing is best, and you can always bring a pair of shorts with you. You might need to adjust or remove layers depending on the area being treated, but towels and blankets are used to ensure comfort and privacy."
-    },
-    {
-      id: 3,
-      question: "Is sports massage painful?",
-      answer: "Some pressure or mild discomfort is completely normal during a sports massage treatment, but it should never be unbearable. I will always check-in with you and work within your pain threshold and comfort level."
-    },
-    {
-      id: 4,
-      question: "How long should I book - 60 or 90 minutes?",
-      answer: "A 60 minute session is ideal for general maintenance, recovery, or focusing on one main area of tension.\n\nA 90 minute session covers multiple areas or allows a full body approach, ideal if you're training intensely or just want that extra bit of relaxation.\n\nContact me if you're undecided about which appointment you should book."
-    },
-    {
-      id: 5,
-      question: "How often should I get a sports massage?",
-      answer: "This all depends on your goals! Some people benefit from monthly maintenance, while others book weekly sessions for recovery and performance. We will always discuss this in your appointment."
-    },
-    {
-      id: 6,
-      question: "What happens in my first appointment?",
-      answer: "We'll start with an initial consultation to discuss your needs and health history. This is then followed by specific assessments, including posture, range of movement, and any other relevant tests, to understand your body's unique requirements. From there, I'll create a tailored massage plan targeting your areas of tension, supporting recovery, and improving mobility. Throughout the session, I'll check in with you to ensure pressure and techniques are comfortable, and I'll provide aftercare advice and programmes to help you maintain the benefits."
-    },
-    {
-      id: 7,
-      question: "Do you offer packages and memberships?",
-      answer: "Yes! I offer flexible packages (3–5 sessions) and memberships (monthly massages at a discounted rate). Please see the Packages & Memberships section of the website."
-    },
-    {
-      id: 8,
-      question: "How do I get a membership?",
-      answer: "Sign up directly with me. Memberships renew monthly, giving you a massage each month at a reduced rate. You can upgrade or cancel anytime."
-    },
-    {
-      id: 9,
-      question: "Do you offer gift vouchers?",
-      answer: "Yes! Perfect for birthdays, Christmas, or treating someone special."
-    }
-  ];
+  const { faqs, settings } = useContent();
 
   const [openFAQ, setOpenFAQ] = useState(null);
 
@@ -296,18 +258,18 @@ export function FAQ() {
           <div className="about-highlight">
             <div className="faq-container">
               {faqs.map((faq) => (
-                <div key={faq.id} className="faq-item">
+                <div key={faq._id} className="faq-item">
                   <button 
-                    className={`faq-question ${openFAQ === faq.id ? 'active' : ''}`}
-                    onClick={() => toggleFAQ(faq.id)}
-                    aria-expanded={openFAQ === faq.id}
+                    className={`faq-question ${openFAQ === faq._id ? 'active' : ''}`}
+                    onClick={() => toggleFAQ(faq._id)}
+                    aria-expanded={openFAQ === faq._id}
                   >
                     <span>{faq.question}</span>
-                    <span className="faq-icon">{openFAQ === faq.id ? '−' : '+'}</span>
+                    <span className="faq-icon">{openFAQ === faq._id ? '−' : '+'}</span>
                   </button>
-                  <div className={`faq-answer ${openFAQ === faq.id ? 'open' : ''}`}>
+                  <div className={`faq-answer ${openFAQ === faq._id ? 'open' : ''}`}>
                     <div className="faq-answer-content">
-                      {faq.answer.split('\n\n').map((paragraph, index) => (
+                      {paragraphs(faq.answer).map((paragraph, index) => (
                         <p key={index}>{paragraph}</p>
                       ))}
                     </div>
@@ -317,8 +279,8 @@ export function FAQ() {
             </div>
             
             <div className="enquire-button-container" style={{ marginTop: '3rem' }}>
-              <a href="tel:07714459384" className="enquire-btn">Book Now</a>
-              <a href="https://clientportal.uk.zandahealth.com/clientportal/rootrisesportsmassage" target="_blank" rel="noopener noreferrer" className="gallery-btn">Online Booking</a>
+              <a href={phoneHref(settings.phone)} className="enquire-btn">Book Now</a>
+              <a href={settings.bookingUrl} target="_blank" rel="noopener noreferrer" className="gallery-btn">Online Booking</a>
             </div>
           </div>
         </section>
@@ -328,23 +290,23 @@ export function FAQ() {
 }
 
 
-// Dynamic image loading function
-function importAllImages() {
-  const images = [];
-
-}
-
-// Get all gallery images dynamically
-const galleryImages = importAllImages();
-
 export function Gallery() {
+  const { gallery } = useContent();
+  const galleryImages = gallery.map((g) => ({
+    id: g._id,
+    title: g.title,
+    description: g.description,
+    category: g.category,
+    thumb: imageUrl(g.src, 600),
+    src: imageUrl(g.src, 1800),
+  }));
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentImage, setCurrentImage] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState('All Our Work');
   const [visibleImages, setVisibleImages] = React.useState({});
 
   // Updated categories
-  const categories = ['All Our Work', 'Custom Bags', 'Corner Pads', 'Ring Covers', 'Rope Spacers', 'Rope Covers'];
+  const categories = ['All Our Work', ...GALLERY_CATEGORIES];
   
   const filteredImages = selectedCategory === 'All Our Work' 
     ? galleryImages
@@ -490,25 +452,18 @@ export function Gallery() {
 }
 
 export function SportsTherapist() {
+  const { home, settings } = useContent();
   return (
     <>
       <div className="about-highlight about-highlight-flex sports-therapist">
         <div className="about-highlight-img">
-          <img src={lozImage} alt="Lauren - Sports Massage Therapist" />
+          <img src={imageUrl(home.therapistImageUrl, 1000) || lozImage} alt={home.therapistImageAlt || 'Lauren - Sports Massage Therapist'} />
         </div>
         <div className="about-highlight-text">
-          <h3>Meet Your Therapist</h3>
-          <p>
-            Hi, I'm Lauren, a Sports Massage Therapist in Darwen, Lancashire.
-          </p>
-          <p>
-            I'm passionate about all things fitness and wellbeing, and I love helping people to feel their best - free from tension and pain, and balanced in both body and mind.
-          </p>
-          <p>
-            Alongside my work as a Sports Massage Therapist, I'm a certified Aerial Hoop Instructor, Gym Instructor, and I'm currently working towards my Level 3 Personal Trainer qualification. I combine massage techniques, personalised guidance, and tailored sessions to meet your body's unique needs - whether that's recovering from the gym, training for an event, preventing or managing an injury, or simply just to wind down after a busy week.
-          </p>
+          <h3>{home.therapistHeading}</h3>
+          {paragraphs(home.therapistBio).map((p, i) => <p key={i}>{p}</p>)}
           <div className="enquire-button-container">
-            <a href="https://clientportal.uk.zandahealth.com/clientportal/rootrisesportsmassage" target="_blank" rel="noopener noreferrer" className="enquire-btn">Book Online</a>
+            <a href={settings.bookingUrl} target="_blank" rel="noopener noreferrer" className="enquire-btn">Book Online</a>
           </div>
         </div>
       </div>
@@ -516,65 +471,42 @@ export function SportsTherapist() {
       <div className="sports-massage-info">
         <div className="about-highlight">
           <div className="about-highlight-text">
-            <h3>Why Sports Massage?</h3>
-            <p>
-              Sports massage isn't just for athletes. In fact, it's for anyone who wants to move more freely, feel less tension, and support their overall wellbeing. You might be training hard, recovering from an injury, sitting at a desk for hours each day, or just juggling the demands of everyday life. All of these things can cause aches, tightness, or discomfort. A sports massage helps to ease those areas, improve mobility, and leave your body feeling lighter, more balanced, and ready to take on whatever comes your way.
-            </p>
+            <h3>{home.whyHeading}</h3>
+            {paragraphs(home.whyIntro).map((p, i) => <p key={i}>{p}</p>)}
 
             <h4>Benefits</h4>
             <ul className="benefits-list">
-              <li>Reduce muscle tension & stiffness</li>
-              <li>Improve recovery & performance</li>
-              <li>Prevent or manage injuries</li>
-              <li>Relieve stress & boost wellbeing</li>
-              <li>Improve mobility & flexibility</li>
+              {home.benefits.map((b, i) => <li key={i}>{b}</li>)}
             </ul>
 
             <h4>Who can benefit?</h4>
-            <p>
-              Pretty much everyone! Sports massage can help anyone who wants to feel looser, move better, and reduce tension. Some examples include:
-            </p>
+            <p>{home.whoIntro}</p>
             <ul className="who-benefits-list">
-              <li><strong>Athletes & gym-goers</strong> - whether you're training for an event, lifting weights, or building endurance</li>
-              <li><strong>Aerialists, pole dancers & other movement artists</strong> - to improve mobility, prevent injuries, and recover faster</li>
-              <li><strong>Musicians & performers</strong> - to ease repetitive strain, tension, and posture-related discomfort</li>
-              <li><strong>Office workers & desk-bound folks</strong> - easing back, neck, and shoulder stiffness</li>
-              <li><strong>Manual workers & tradespeople</strong> - to relieve tight muscles and prevent overuse injuries</li>
-              <li><strong>Busy parents or anyone juggling life</strong> - finding time to relax and recharge</li>
-              <li><strong>Anyone experiencing aches, pains, or stress</strong> - everyday life can affect us all, and massage helps</li>
+              {home.whoBenefits.map((w, i) => (
+                <li key={i}><strong>{w.title}</strong>{w.description ? ` - ${w.description}` : ''}</li>
+              ))}
             </ul>
 
             <div className="what-to-expect-section">
               <h4>What to expect</h4>
-              <p>
-                Every session begins with a consultation to discuss your specific needs, goals, and health history.
-              </p>
-              <p>
-                This is followed by a physical assessment to understand your body's unique requirements, including posture, range of movement, and any relevant special tests.
-              </p>
-              <p>
-                I then provide a tailored massage, checking in as needed to ensure your comfort.
-              </p>
-              <p>
-                You'll also receive aftercare advice to help maintain your results and keep your body moving well.
-              </p>
+              {paragraphs(home.whatToExpect).map((p, i) => <p key={i}>{p}</p>)}
             </div>
 
             <div className="before-after-care-section">
               <h4>Before & After Care Tips</h4>
               <p style={{ marginBottom: '1rem', fontStyle: 'italic' }}>
-                To get the most out of your sports massage in Darwen.
+                {home.careTipsIntro}
               </p>
               
               <div className="care-tips">
                 <div className="care-tip-section">
                   <h5>Before:</h5>
-                  <p>Hydrate well, have a light meal or snack (but avoid anything heavy), and wear comfortable clothing.</p>
+                  <p>{home.careBefore}</p>
                 </div>
                 
                 <div className="care-tip-section">
                   <h5>After:</h5>
-                  <p>Drink plenty of water, take it easy on strenuous exercise for the rest of the day, and continue with any stretches, mobility drills, or strengthening exercises recommended during your session to maintain your results.</p>
+                  <p>{home.careAfter}</p>
                 </div>
               </div>
             </div>
@@ -589,15 +521,7 @@ export function ReviewCarousel() {
   const [currentReview, setCurrentReview] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
-  const reviews = [
-    {
-      id: 1,
-      name: "Ryan Corbett",
-      // gym: "Elite Boxing Academy",
-      text: "I’ve been seeing Lauren for sports massage and I can’t recommend her enough. I came in with a bad shoulder, plus ongoing pain in my feet and calves, and the difference she’s made is incredible. She has a real understanding of how the body works, quickly found the root of the problems, and tailored each session to target the areas I needed most. Not only has she helped relieve the pain, but she’s also given me advice on how to prevent it coming back. Lauren is professional, friendly, and clearly passionate about what she does — exactly what you want in a therapist. If you’re dealing with aches, pains, or sports-related issues, go and see her!",
-      rating: 5
-    }
-  ];
+  const { reviews, home } = useContent();
 
   // Auto-play functionality
   React.useEffect(() => {
@@ -634,8 +558,8 @@ export function ReviewCarousel() {
   return (
     <div className="review-carousel" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
       <div className="review-carousel-header">
-        <h2>What Our Clients Say</h2>
-        <p>Trusted by gyms and promoters across the UK</p>
+        <h2>{home.reviewsHeading}</h2>
+        <p>{home.reviewsSubheading}</p>
       </div>
       
       <div className="review-carousel-container">
@@ -646,7 +570,7 @@ export function ReviewCarousel() {
         <div className="review-slides">
           {reviews.map((review, index) => (
             <div 
-              key={review.id}
+              key={review._id}
               className={`review-slide ${index === currentReview ? 'active' : ''}`}
             >
               <div className="review-content">
@@ -658,7 +582,7 @@ export function ReviewCarousel() {
                 </blockquote>
                 <div className="review-author">
                   <strong>{review.name}</strong>
-                  <span className="review-gym">{review.gym}</span>
+                  <span className="review-gym">{review.subtitle}</span>
                 </div>
               </div>
             </div>
