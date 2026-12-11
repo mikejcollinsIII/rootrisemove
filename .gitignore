@@ -3,3 +3,7 @@
 .env.local
 studio/node_modules
 node_modules
+.env.deploy
+dist
+.vercel
+.env.deploy
