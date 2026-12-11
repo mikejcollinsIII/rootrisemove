@@ -11,6 +11,9 @@ export const defaults = {
   },
 
   home: {
+    introHeading: 'Sports Massage in Darwen',
+    introText:
+      'Ease tension, recover faster and move better. Book a session with Lauren, a qualified Sports Massage Therapist.',
     therapistHeading: 'Meet Your Therapist',
     therapistBio: [
       "Hi, I'm Lauren, a Sports Massage Therapist in Darwen, Lancashire.",
@@ -49,7 +52,7 @@ export const defaults = {
     careAfter:
       'Drink plenty of water, take it easy on strenuous exercise for the rest of the day, and continue with any stretches, mobility drills, or strengthening exercises recommended during your session to maintain your results.',
     reviewsHeading: 'What Our Clients Say',
-    reviewsSubheading: 'Trusted by gyms and promoters across the UK',
+    reviewsSubheading: 'Kind words from clients in Darwen and beyond',
   },
 
   contact: {

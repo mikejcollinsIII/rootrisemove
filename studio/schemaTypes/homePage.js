@@ -7,12 +7,16 @@ export default defineType({
   title: 'Home page',
   type: 'document',
   groups: [
-    { name: 'therapist', title: 'Meet your therapist', default: true },
+    { name: 'intro', title: 'Intro (top of page)', default: true },
+    { name: 'therapist', title: 'Meet your therapist' },
     { name: 'why', title: 'Why sports massage?' },
     { name: 'expect', title: 'What to expect & care tips' },
     { name: 'reviews', title: 'Reviews section' },
   ],
   fields: [
+    defineField({ name: 'introHeading', title: 'Heading', type: 'string', group: 'intro', description: 'The main title at the top of the home page.' }),
+    defineField({ name: 'introText', title: 'Short intro', type: 'text', rows: 3, group: 'intro' }),
+
     defineField({ name: 'therapistHeading', title: 'Heading', type: 'string', group: 'therapist' }),
     defineField({
       name: 'therapistImage',
