@@ -29,7 +29,7 @@ const asset = async (relPath) => {
 const imageField = (ref, alt) => ({ _type: 'image', asset: { _type: 'reference', _ref: ref }, ...(alt ? { alt } : {}) })
 
 const [logo, header, therapist] = await Promise.all([
-  asset('../../src/assets/logo/rootrisemove.png'),
+  asset('../../src/assets/logo/rootrisemove.svg'),
   asset('../../src/assets/rs=w_1023,m.webp'),
   asset('../../src/assets/loz.png'),
 ])

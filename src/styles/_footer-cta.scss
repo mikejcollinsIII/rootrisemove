@@ -1,0 +1,33 @@
+.contact-btn {
+  display: inline-block;
+  padding: 0.85em 2.2em;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f5f1e1;
+  background: var(--pink);
+  border: 1.5px solid var(--pink);
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  text-decoration: none;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.1s, border 0.2s;
+  outline: none;
+  margin: 1.2rem 0 0 0;
+  text-align: center;
+  &:hover,
+  &:focus {
+    background: #f5f1e1;
+    color: var(--pink-deep);
+    border: 1.5px solid var(--pink);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.10);
+    transform: translateY(-2px) scale(1.03);
+  }
+  &:active {
+    background: #a9a9a9;
+    color: #fff;
+    border: 1.5px solid #808080;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+    transform: none;
+  }
+}

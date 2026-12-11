@@ -1,0 +1,321 @@
+.sports-therapist {
+  background: var(--ink);
+  color: #f5f1e1;
+  
+  .about-highlight-text {
+    h3 {
+      color: #f5f1e1 !important;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    p {
+      color: #f5f1e1 !important;
+    }
+  }
+  
+  .about-highlight-img {
+    background: rgba(245, 241, 225, 0.3);
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15), 0 2px 8px rgba(0,0,0,0.1);
+    border: 2px solid rgba(205, 54, 135, 0.6);
+    
+    img {
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      width: 100%;
+      height: auto;
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .about-highlight-img {
+      order: -1; // Put image first on mobile
+      margin-bottom: 2rem;
+    }
+  }
+}
+
+// Sports Massage Info Styles
+.sports-massage-info {
+  background: linear-gradient(135deg, #f9f3e6 0%, #f5f1e1 100%);
+  color: var(--ink);
+  margin-top: 0;
+  padding: 4rem 0;
+  position: relative;
+  
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pink) 0%, var(--orange) 50%, var(--pink) 100%);
+  }
+  
+  .about-highlight {
+    background: transparent;
+    margin-bottom: 0;
+    box-shadow: none;
+  }
+  
+  .about-highlight-text {
+    h3 {
+      color: var(--pink-deep) !important;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2.8rem;
+      font-weight: 700;
+    }
+    
+    h4 {
+      color: var(--ink) !important;
+      font-size: 2.2rem;
+      text-align: center;
+      margin: 3rem 0 2rem 0;
+      position: relative;
+      
+      &::after {
+        content: "";
+        display: block;
+        width: 100px;
+        height: 3px;
+        background: var(--pink);
+        margin: 1rem auto 0;
+        border-radius: 2px;
+      }
+    }
+    
+    h5 {
+      color: var(--pink-deep) !important;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      margin-top: 0;
+    }
+    
+    p {
+      color: var(--ink) !important;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  @media (max-width: 768px) {
+    margin-left: 0;
+    margin-right: 0;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    
+    .about-highlight-text {
+      h3 {
+        font-size: 2.2rem;
+      }
+      
+      h4 {
+        font-size: 1.8rem;
+      }
+    }
+  }
+}
+
+// What to expect and Before & After Care sections with green backgrounds
+.what-to-expect-section,
+.before-after-care-section {
+  background: linear-gradient(135deg, #e8f5e8 0%, #d4edda 100%);
+  border-radius: 16px;
+  padding: 3rem 2rem;
+  margin: 3rem 0;
+  position: relative;
+  
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--orange);
+    border-radius: 2px;
+  }
+  
+  h4 {
+    color: var(--orange-deep) !important;
+    margin-bottom: 2rem !important;
+  }
+  
+  p {
+    text-align: center !important;
+    color: var(--ink) !important;
+  }
+  
+  @media (max-width: 768px) {
+    padding: 2rem 1.5rem;
+  }
+}
+
+// Care tips styling within the green before-after section
+.before-after-care-section {
+  .care-tips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 3rem 0 0 0;
+    
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+  
+  .care-tip-section {
+    background: white;
+    border: 2px solid var(--orange);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.1);
+    
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(40, 167, 69, 0.2);
+    }
+    
+    h5 {
+      color: var(--orange-deep) !important;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      margin-top: 0;
+    }
+    
+    p {
+      color: var(--ink) !important;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+    
+    @media (max-width: 768px) {
+      padding: 1.5rem;
+    }
+  }
+}
+
+// Ensure all lists in sports massage section are properly styled
+.sports-massage-info {
+  // Benefits list styling
+  .benefits-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    list-style: none;
+    padding: 0;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    
+    li {
+      background: var(--pink);
+      color: var(--white);
+      padding: 0.8rem 1.5rem;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(205, 54, 135, 0.3);
+      transition: all 0.3s ease;
+      flex: 0 0 auto;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(205, 54, 135, 0.4);
+      }
+    }
+  }
+  
+  // Who benefits list styling
+  .who-benefits-list {
+    max-width: 800px;
+    margin: 2rem auto;
+    list-style: none !important;
+    list-style-type: none !important;
+    padding: 0;
+    text-align: center;
+    
+    li {
+      background: white;
+      border: 2px solid var(--pink);
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin: 0 auto 1rem auto;
+      color: var(--ink);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      transition: all 0.3s ease;
+      text-align: center;
+      list-style: none !important;
+      list-style-type: none !important;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(205, 54, 135, 0.2);
+        border-color: var(--orange);
+      }
+      
+      strong {
+        color: var(--pink-deep);
+        font-weight: 700;
+        display: block;
+        margin-bottom: 0.3rem;
+      }
+      
+      &::before {
+        content: none !important;
+      }
+      
+      &::after {
+        content: none !important;
+      }
+    }
+  }
+  
+  // Mobile responsiveness for lists
+  @media (max-width: 768px) {
+    .benefits-list {
+      flex-direction: column;
+      align-items: center;
+      
+      li {
+        width: auto;
+        max-width: 300px;
+      }
+    }
+    
+    .who-benefits-list {
+      padding: 0 1rem;
+      
+      li {
+        padding: 1rem;
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+// Review Carousel Styles

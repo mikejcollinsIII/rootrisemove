@@ -1,0 +1,149 @@
+.main-contact-section {
+  background: #000;
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+  padding: 2rem 2.5rem;
+  margin-bottom: 0 !important;
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  transform: none;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-contact-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  margin: 0 auto 2rem auto;
+  border-radius: 8px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.main-contact-link-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 1.2rem 2.8rem;
+  text-align: center;
+  color: #fff;
+  font-size: 1.55rem;
+  font-weight: 600;
+  background: transparent;
+  border-right: 1.5px solid rgba(255,255,255,0.25);
+  transition: background 0.3s, color 0.3s;
+  cursor: pointer;
+
+  @media screen and (max-width: 600px) {
+    font-size: 1.3rem;
+    white-space: wrap;
+  }
+
+  &:hover,
+  &:focus {
+    background: #fff;
+    color: #000;
+  }
+  
+  &.main-contact-social {
+    flex-direction: row;
+    min-width: 120px;
+  }
+  
+  &:last-child {
+    border-right: none;
+    padding-left: 0;
+  }
+}
+
+.main-contact-link-col a {
+  color: white;
+}
+
+.main-contact-link-col:hover a,
+.main-contact-link-col:focus a {
+  color: #000;
+}
+
+.main-contact-link-col:hover .social-link,
+.main-contact-link-col:focus .social-link {
+  color: #000;
+}
+
+.main-contact-social {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  transition: color 0.6s ease, transform 0.4s ease, box-shadow 0.6s ease;
+  text-decoration: none;
+  font-size: 1.5rem;
+  width: 55px;
+  height: 55px;
+  border-radius: 10px;
+  position: relative;
+
+  // Header social links with purple hover
+  .header-social & {
+    &:focus,
+    &:hover {
+      color: #f5f1e1;
+      transform: translateY(-2px) scale(1.1);
+      box-shadow: 0 8px 25px rgba(205, 54, 135, 0.4), 0 0 15px rgba(205, 54, 135, 0.3);
+      background: linear-gradient(135deg, var(--pink) 0%, var(--pink-light) 50%, var(--pink-deep) 100%);
+    }
+  }
+
+  // Footer social links with cream/purple theme
+  .main-contact-social & {
+    &:focus,
+    &:hover {
+      color: var(--ink);
+      transform: translateY(-2px) scale(1.1);
+      box-shadow: 0 8px 25px rgba(245, 241, 225, 0.3), 0 0 15px rgba(245, 241, 225, 0.2);
+      background: #f5f1e1;
+    }
+  }
+}
+
+.social-link svg {
+  width: 45px;
+  height: 45px;
+}
+
+footer.footer {
+  background: var(--ink);
+  color: #f5f1e1;
+  text-align: center;
+  padding: 0;
+  font-size: 1rem;
+  margin-top: 0;
+  flex-shrink: 0;
+  
+  .main-contact-section {
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 2rem 1rem 1rem 1rem;
+    background: var(--ink);
+  }
+  
+  p {
+    padding: 1rem 0;
+    margin: 0;
+  }
+}

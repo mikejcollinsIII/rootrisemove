@@ -7,4 +7,7 @@ export default defineCliConfig({
   },
   // Lets you run `npm run deploy` to host the studio at <studioHost>.sanity.studio
   studioHost: 'rootrisemove',
+  deployment: {
+    appId: 'k2due3bl4gka4dgor56iwzqs',
+  },
 })

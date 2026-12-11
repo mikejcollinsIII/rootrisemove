@@ -1,0 +1,31 @@
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.header-social,
+.header-phone {
+  display: flex !important;
+  align-items: center;
+}
+@media (max-width: 600px) {
+  .header-row .header-social,
+  .header-row .header-phone {
+    display: none !important;
+  }
+}
+
+.header-social {
+  display: flex;
+  align-items: center;
+}
+
+.header-social .social-link svg {
+  width: 32px;
+  height: 32px;
+}
+
+.footer a {
+  color: #fff;
+  text-decoration: underline;
+}

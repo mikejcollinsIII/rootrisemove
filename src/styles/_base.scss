@@ -1,0 +1,52 @@
+// Main SCSS entry point for Custom Boxing Rings
+// All styles are kept in this file for simplicity and maintainability.
+
+/* Custom Boxing Rings UK inspired styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Karla:wght@700&display=swap');
+
+:root {
+  // Brand palette — taken from the Root Rise Move logo
+  --pink: #cd3687;
+  --pink-deep: #a82b70;   // text/hover on light backgrounds (AA contrast)
+  --pink-light: #e0609f;
+  --orange: #e25416;
+  --orange-deep: #b8400d; // text on light backgrounds (AA contrast)
+  --ink: #1f1519;         // the logo's black, slightly warmed for large areas
+  --cream: #f5f1e1;
+
+  // Roles
+  --primary: var(--cream);
+  --secondary: var(--ink);
+  --accent: var(--pink);
+  --gray: var(--cream);
+  --white: var(--cream);
+  --font-main: 'Montserrat', Arial, sans-serif;
+  --font-heading: 'Karla', Arial, sans-serif;
+}
+
+p {
+  color: #f5f1e1;
+}
+
+html, body {
+  height: auto;
+  overflow-x: hidden; // Prevent horizontal scrolling
+}
+body {
+  font-family: var(--font-main);
+  background: var(--ink);
+  color: var(--secondary);
+  margin: 0;
+  padding: 0;
+  min-height: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: auto;
+  width: 100%;
+  overflow-x: hidden;
+}
