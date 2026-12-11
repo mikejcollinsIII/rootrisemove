@@ -1,6 +1,6 @@
 .main-contact-section {
-  background: #000;
-  color: #fff;
+  background: var(--ink);
+  color: var(--cream);
   border-radius: 12px;
   box-shadow: 0 2px 16px rgba(0,0,0,0.08);
   padding: 2rem 2.5rem;
@@ -17,7 +17,7 @@
 
 .main-contact-links {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 0.8fr) minmax(0, 1fr);
   width: 100%;
   margin: 0 auto 2rem auto;
   border-radius: 8px;
@@ -31,25 +31,25 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  padding: 1.2rem 2.8rem;
+  padding: 1.2rem 1.5rem;
   text-align: center;
-  color: #fff;
-  font-size: 1.55rem;
+  color: var(--cream);
+  font-size: 1.1rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
   background: transparent;
   border-right: 1.5px solid rgba(255,255,255,0.25);
   transition: background 0.3s, color 0.3s;
   cursor: pointer;
 
   @media screen and (max-width: 600px) {
-    font-size: 1.3rem;
-    white-space: wrap;
+    font-size: 1.1rem;
   }
 
   &:hover,
-  &:focus {
-    background: #fff;
-    color: #000;
+  &:focus-within {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--orange) 100%);
+    color: var(--cream);
   }
   
   &.main-contact-social {
@@ -64,17 +64,17 @@
 }
 
 .main-contact-link-col a {
-  color: white;
+  color: var(--cream);
 }
 
 .main-contact-link-col:hover a,
-.main-contact-link-col:focus a {
-  color: #000;
+.main-contact-link-col:focus-within a {
+  color: var(--cream);
 }
 
 .main-contact-link-col:hover .social-link,
-.main-contact-link-col:focus .social-link {
-  color: #000;
+.main-contact-link-col:focus-within .social-link {
+  color: var(--cream);
 }
 
 .main-contact-social {
@@ -112,10 +112,10 @@
   .main-contact-social & {
     &:focus,
     &:hover {
-      color: var(--ink);
+      color: var(--cream);
       transform: translateY(-2px) scale(1.1);
-      box-shadow: 0 8px 25px rgba(245, 241, 225, 0.3), 0 0 15px rgba(245, 241, 225, 0.2);
-      background: #f5f1e1;
+      box-shadow: 0 8px 25px rgba(205, 54, 135, 0.4), 0 0 15px rgba(205, 54, 135, 0.3);
+      background: linear-gradient(135deg, var(--pink) 0%, var(--pink-light) 50%, var(--pink-deep) 100%);
     }
   }
 }

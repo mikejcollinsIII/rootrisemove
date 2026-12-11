@@ -247,9 +247,9 @@
     }
   }
 }
-@media (max-width: 1500px) {
+@media (max-width: 960px) {
   .main-contact-links {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     max-width: 100%;
   }
   
@@ -261,7 +261,8 @@
     justify-content: center;
     text-align: center;
     
-    &:last-child {
+    &:last-child,
+    &:nth-last-child(2) {
       border-bottom: none;
     }
   }
@@ -284,6 +285,10 @@
     border-bottom: 1.5px solid rgba(255,255,255,0.18);
     padding: 1rem;
     
+    &:nth-last-child(2) {
+      border-bottom: 1.5px solid rgba(255,255,255,0.18);
+    }
+
     &:last-child {
       border-bottom: none;
     }

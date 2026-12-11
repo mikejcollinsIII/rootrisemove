@@ -1,0 +1,55 @@
+// Brand pill button: outlined cream pill that fills pink -> orange on hover.
+// Used by .enquire-btn, .gallery-btn and .contact-btn so every call to action
+// looks and behaves the same.
+@mixin pill-button {
+  display: inline-block;
+  padding: 1rem 3rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cream);
+  background: transparent;
+  border: 2px solid var(--cream);
+  border-radius: 50px;
+  box-shadow: 0 6px 20px rgba(245, 241, 225, 0.15);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 8px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  outline: none;
+  text-align: center;
+  z-index: 1;
+  animation: pulse-glow-theme 3s ease-in-out infinite;
+
+  // Fill that slides in on hover
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -100%;
+    width: 100%;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--orange) 100%);
+    transition: left 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: -1;
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px) scale(1.05);
+    color: var(--cream);
+    border-color: var(--cream);
+    box-shadow: 0 12px 35px rgba(226, 84, 22, 0.35), 0 0 25px rgba(205, 54, 135, 0.25);
+    &::before { left: 0; }
+  }
+
+  &:active {
+    transform: translateY(-1px) scale(1.02);
+  }
+
+  @media screen and (max-width: 600px) {
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+  }
+}
